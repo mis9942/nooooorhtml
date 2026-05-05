@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELIS | Pure, Sophisticated Skin Care Collective</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Playfair+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --text-main: #4A4A4A;
+    --text-sub: #666666;
+    --accent: #BDB76B;
+    --accent-hover: #D2B48C;
+    --bg-white: #F9F7F2;
+    --card-bg: #ffffff;
+    --success-green: #25D366;
+    --shadow-soft: 0 5px 15px rgba(0,0,0,0.03);
+    --transition: all 0.4s ease;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-white);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    color: var(--text-main);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    height: 100vh;
+    
+    /* [الخطوة 1]: تم تحديث الخلفية لتكون الصورة الرملية الكاملة (الأيمن في اللقطة) */
+    background: url('PHOTO-2026-05-05-04-11-12.jpg') center/cover no-repeat;
+    
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 100px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    font-weight: 300;
+    letter-spacing: 18px;
+    margin: 0 0 10px 0;
+    color: #444;
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--text-sub);
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 15px 45px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hero-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-hover);
+}
+
+.section {
+    padding: 120px 10%;
+    text-align: center;
+    background: #fff;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: #fff;
+    transition: var(--transition);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 35px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 0 0 15px 0;
+    font-weight: 400;
+    color: var(--text-main);
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin: 0 0 25px 0;
+    font-weight: 300;
+}
+
+.price-box {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.final-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #333;
+    letter-spacing: -1px;
+}
+
+.currency {
+    font-size: 14px;
+    color: #999;
+    vertical-align: super;
+    margin-right: 5px;
+}
+
+.card-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--text-main);
+    background: transparent;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.card-btn:hover {
+    background: var(--text-main);
+    color: #fff;
+}
+
+.testimonials {
+    background: #fdfcf9;
+    padding: 100px 15%;
+}
+
+.testimonial-text {
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: #666;
+    line-height: 1.8;
+}
+
+.customer-name {
+    display: block;
+    margin-top: 25px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+footer {
+    padding: 80px 60px;
+    text-align: center;
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.footer-text {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 40px;
+    background: var(--success-green);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.15);
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25);
+    background: #1ebe57;
+}
+
+.whatsapp-icon {
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.copyright {
+    display: block;
+    margin-top: 60px;
+    font-size: 11px;
+    color: #bbb;
+}
+
+@media (max-width: 900px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 35px; letter-spacing: 8px; }
+    .nav { padding: 20px; flex-direction: column; gap: 15px; }
+    .nav-links { gap: 10px; font-size: 11px; }
+    .logo { font-size: 26px; }
+    .whatsapp-btn { padding: 14px 30px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">VELIS</div>
+        <div class="nav-links">
+            <a href="#">الرئيسية</a>
+            <a href="#products">المجموعة</a>
+            <a href="#whatsapp">اتصل بنا</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>VELIS</h1>
+            <p>Pure, Sophisticated Care for a Luminous Life</p>
+            <a href="#products" class="hero-btn">Shop The Collection</a>
+        </div>
+    </header>
+    <section class="section" id="products">
+        <div class="products-grid">
+            
+            <!-- [منتج 1]: الغسول -->
+            <div class="card">
+                
+                <!-- [الخطوة 2]: وضع الصورة اليسرى للغسول -->
+                <img src="PHOTO-2026-05-05-04-12-01.jpg" alt="VELIS Purifying Foam Cleanser">
+                
+                <div class="card-info">
+                    <h3>Purifying Cleanser</h3>
+                    <p>
+                        Transform your daily cleanse into a moment of pure ritual. Dissolve impurities with a cloud-like foam that restores your skin’s natural, luminous balance. Perfectly clean, perfectly soft.
+                    </p>
+                    <div class="price-box">
+                        <span class="currency">SAR</span>
+                        <span class="final-price">120</span>
+                    </div>
+                    <a href="#" class="card-btn">START ROUTINE</a>
+                </div>
+            </div>
+            
+            <!-- [منتج 2]: اللصقات -->
+            <div class="card">
+                
+                <!-- [الخطوة 3]: وضع الصورة الثانية للصقات -->
+                <img src="PHOTO-2026-05-05-04-11-45.jpg" alt="VELIS Luminous Eye Patches">
+                
+                <div class="card-info">
+                    <h3>Luminous Patches</h3>
+                    <p>
+                        Reset and brighten tired eyes instantly. These patches lock in intense moisture, visibly reducing dark circles. Wake up your gaze and reclaim a refreshed, luminous look.
+                    </p>
+                    <div class="price-box">
+                        <span class="currency">SAR</span>
+                        <span class="final-price">185</span>
+                    </div>
+                    <a href="#" class="card-btn">ACTIVATE</a>
+                </div>
+            </div>
+            
+            <!-- [منتج 3]: السيروم الشفاف -->
+            <div class="card">
+                
+                <!-- [الخطوة 4]: وضع الصورة الثالثة للزجاجة الشفافة -->
+                <img src="PHOTO-2026-05-05-04-11-32.jpg" alt="VELIS Velvet Moisture Serum">
+                
+                <div class="card-info">
+                    <h3>Velvet Moisture Serum</h3>
+                    <p>
+                        Indulge in luxurious hydration. Our unique velvet formula penetrates deeply, locking in essential nutrients for a plumper, more radiant complexion and unparalleled softness.
+                    </p>
+                    <div class="price-box">
+                        <span class="currency">SAR</span>
+                        <span class="final-price">160</span>
+                    </div>
+                    <a href="#" class="card-btn">COMPLETE TREATMENT</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    <section class="section testimonials">
+        <div class="testimonial-text">
+            "تجربة VELIS غيرت روتيني الصباحي تماماً. لم أشعر يوماً أن منطقة العيون بهذا الصفاء والنقاء إلا بعد استخدام مجموعة النضارة الثلاثية."
+            <span class="customer-name">— سارة العتيبي</span>
+        </div>
+    </section>
+    <footer id="whatsapp">
+        <div class="footer-content">
+            <span class="footer-logo">VELIS</span>
+            <p class="footer-text">
+                يسعدنا الإجابة على جميع استفساراتكم ومساعدتكم في اختيار الروتين الأمثل لبشرتكم. تواصلوا معنا مباشرة عبر الواتساب للحصول على استشارة شخصية وسريعة.
+            </p>
+            
+            <!-- رابط الواتساب الجاهز برقمك المدمج -->
+            <a href="https://wa.me/966535753833?text=مرحبا%20بكم%20في%20VELIS%20نتشرف%20في%20خدمتكم%20🤍" class="whatsapp-btn" target="_blank">
+                <span class="whatsapp-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                    </svg>
+                </span>
+                تحدث معنا عبر الواتساب
+            </a>
+            
+            <span class="copyright">
+                ©️ 2026 VELIS — Luxury Skin Care Essentials. All Rights Reserved.
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
